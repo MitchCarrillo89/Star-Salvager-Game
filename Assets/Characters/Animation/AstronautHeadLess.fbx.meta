@@ -76,6 +76,7 @@ ModelImporter:
     blendShapeNormalImportMode: 1
     normalSmoothingSource: 0
   referencedClips:
+  - e6779e0cdb3613642b16374865cec61e
   - b4411b094f654cd459a468658d4f3d65
   - 624dcf7fa9df3cc4486e169e15ab7d50
   importAnimation: 1
