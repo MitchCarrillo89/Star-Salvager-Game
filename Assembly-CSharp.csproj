@@ -62,7 +62,6 @@
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
      <Folder Include="Assets\TextMesh Pro" />
      <Folder Include="Assets\Landscape" />
-     <Folder Include="Assets\CockPit" />
      <Folder Include="Assets\Landscape\Materials" />
      <Folder Include="Assets\Asset Store Packages\SpaceSkies Free" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface.shader" />

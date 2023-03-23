@@ -48,8 +48,8 @@
      <Compile Include="Assets\Scripts\CharacterMovement\YMouseRotation.cs" />
      <Compile Include="Assets\Scripts\CollectItem.cs" />
      <Compile Include="Assets\Scripts\CharacterMovement\AstroRotation.cs" />
-     <Compile Include="Assets\Scripts\CharacterMovement\Movement.cs" />
      <Compile Include="Assets\Scripts\MinimapCamera.cs" />
+     <Compile Include="Assets\Scripts\CharacterMovement\Movement.cs" />
      <None Include="Assets\Scripts\3DstarProject.asmdef" />
      <Folder Include="Assets\Scripts" />
      <Folder Include="Assets\Scripts\CharacterMovement" />

@@ -19,7 +19,7 @@ public class ShipController : MonoBehaviour
             transform.rotation);
         collection.transform.parent = gameObject.transform;
         collection.transform.localPosition =
-            new Vector3(0, 0, -4);
+            new Vector3(1.51f, 1.9f, -12.66f);
     }
     
     public void forwardOn()

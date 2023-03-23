@@ -16,24 +16,11 @@ public class CameraSnap : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.RightArrow))
         {
-            transform.Rotate(Vector3.up,75);
-        }
-        
-        else if (Input.GetKeyUp(KeyCode.RightArrow))
-        {
-            transform.Rotate(Vector3.up,-75);
+            transform.Rotate(Vector3.up,60);
         }
         else if (Input.GetKeyDown(KeyCode.LeftArrow))
         {
-            transform.Rotate(Vector3.down,75);
-        }
-        else if (Input.GetKeyUp(KeyCode.LeftArrow))
-        {
-            transform.Rotate(Vector3.down,-75);
-        }
-        else if (Input.GetKeyDown(KeyCode.UpArrow))
-        {
-            transform.Rotate(Vector3.down,180);
+            transform.Rotate(Vector3.down,60);
         }
     }
 
