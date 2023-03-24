@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 public class ShipController : MonoBehaviour
 {
@@ -13,6 +15,32 @@ public class ShipController : MonoBehaviour
     private Boolean Ri = false;
     private Boolean Ba = false;
 
+    public Button left;
+    public Button right;
+    public Button forward;
+    public Button back;
+    public Button collecting;
+    
+    public Button leftBreaker;
+    public Button rightBreaker;
+    public Button forwardBreaker;
+    public Button backBreaker;
+    public Button collectBreaker;
+
+    public Button mapBreaker;
+
+    public Texture offScreen;
+    public Texture onScreen;
+    public RawImage screen;
+
+    private Rigidbody ship;
+    public TextMesh coords;
+
+    public void Start()
+    {
+        ship = gameObject.GetComponent<Rigidbody>();
+    }
+
     public void collect()
     {
         GameObject collection = Instantiate(collector, new Vector3(transform.position.x, transform.position.y, transform.position.z),
@@ -20,6 +48,30 @@ public class ShipController : MonoBehaviour
         collection.transform.parent = gameObject.transform;
         collection.transform.localPosition =
             new Vector3(1.51f, 1.9f, -12.66f);
+    }
+
+    public void screenEnable()
+    {
+        screen.texture = onScreen;
+        mapBreaker.interactable = false;
+    }
+    
+    public void screenDisable()
+    {
+        screen.texture = offScreen;
+        mapBreaker.interactable = true;
+    }
+    
+    public void collectEnable()
+    {
+        collecting.interactable = true;
+        collectBreaker.interactable = false;
+    }
+    
+    public void collectDisable()
+    {
+        collecting.interactable = false;
+        collectBreaker.interactable = true;
     }
     
     public void forwardOn()
@@ -30,6 +82,19 @@ public class ShipController : MonoBehaviour
     public void forwardOff()
     {
         Fo = false;
+        ship.velocity = Vector3.zero;
+    }
+
+    public void forwardEnable()
+    {
+        forward.interactable = true;
+        forwardBreaker.interactable = false;
+    }
+    
+    public void forwardDisable()
+    {
+        forward.interactable = false;
+        forwardBreaker.interactable = true;
     }
     public void backwardOn()
     {
@@ -39,6 +104,19 @@ public class ShipController : MonoBehaviour
     public void backwardOff()
     {
         Ba = false;
+        ship.velocity = Vector3.zero;
+    }
+    
+    public void backwardEnable()
+    {
+        back.interactable = true;
+        backBreaker.interactable = false;
+    }
+    
+    public void backwardDisable()
+    {
+        back.interactable = false;
+        backBreaker.interactable = true;
     }
     
     public void leftOn()
@@ -51,6 +129,18 @@ public class ShipController : MonoBehaviour
         Le = false;
     }
     
+    public void leftEnable()
+    {
+        left.interactable = true;
+        leftBreaker.interactable = false;
+    }
+    
+    public void leftDisable()
+    {
+        left.interactable = false;
+        leftBreaker.interactable = true;
+    }
+    
     public void rightOn()
     {
         Ri = true;
@@ -60,24 +150,41 @@ public class ShipController : MonoBehaviour
     {
         Ri = false;
     }
+    public void rightEnable()
+    {
+        right.interactable = true;
+        rightBreaker.interactable = false;
+    }
+    
+    public void rightDisable()
+    {
+        right.interactable = false;
+        rightBreaker.interactable = true;
+    }
+    
     private void FixedUpdate()
     {
-        if (Fo)
+        if (Fo && forward.interactable)
         {
-            transform.Translate(0,0,-0.5f);
+            var locVel = transform.InverseTransformDirection(ship.velocity);
+            locVel.z = -10;
+            ship.velocity = transform.TransformDirection(locVel);
         }
 
-        if (Ba)
+        if (Ba && back.interactable)
         {
-            transform.Translate(0,0,0.5f);
+            
+            var locVel = transform.InverseTransformDirection(ship.velocity);
+            locVel.z = 10;
+            ship.velocity = transform.TransformDirection(locVel);
         }
 
-        if (Le)
+        if (Le && left.interactable)
         {
             transform.Rotate(Vector3.down,1);
         }
 
-        if (Ri)
+        if (Ri && right.interactable)
         {
             transform.Rotate(Vector3.up,1);
         }
@@ -94,5 +201,31 @@ public class ShipController : MonoBehaviour
         */
 
 
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        int breakage = Random.Range(0, 6);
+        switch (breakage)
+        {
+            case 0:
+                backwardDisable();
+                break;
+            case 1:
+                forwardDisable();
+                break;
+            case 2:
+                leftDisable();
+                break;
+            case 3:
+                rightDisable();
+                break;
+            case 4:
+                screenDisable();
+                break;
+            default:
+                collectDisable();
+                break;
+        }
     }
 }
