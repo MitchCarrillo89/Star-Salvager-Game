@@ -34,7 +34,8 @@ public class ShipController : MonoBehaviour
     public RawImage screen;
 
     private Rigidbody ship;
-    public TextMesh coords;
+
+
 
     public void Start()
     {
