@@ -6,6 +6,13 @@ using UnityEngine.PlayerLoop;
 
 public class CollectItem : MonoBehaviour
 {
+    private ShipController ship;
+    private void Start()
+    {
+        
+        ship = GameObject.FindGameObjectWithTag("Player").GetComponent<ShipController>();
+    }
+
     public int delay = 1;
     private void FixedUpdate()
     {

@@ -4,6 +4,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
+using Unity;
+using TMPro;
+using UnityEngine.SceneManagement;
 
 public class ShipController : MonoBehaviour
 {
@@ -34,11 +37,17 @@ public class ShipController : MonoBehaviour
     public RawImage screen;
 
     private Rigidbody ship;
-
+    public TextMeshPro coords;
+    public TextMeshPro hull;
+    public TextMeshPro next;
+    private int health = 100;
 
 
     public void Start()
     {
+        updateObjective();
+        hull.text = "Hull Integrity: " + health + "%";
+        coords.text = "X: " + transform.position.x + " Y: " + transform.position.z;
         ship = gameObject.GetComponent<Rigidbody>();
     }
 
@@ -165,6 +174,9 @@ public class ShipController : MonoBehaviour
     
     private void FixedUpdate()
     {
+        updateObjective();
+        hull.text = "Hull Integrity: " + health + "%";
+        coords.text = "X: " + transform.position.x + " Y: " + transform.position.z;
         if (Fo && forward.interactable)
         {
             var locVel = transform.InverseTransformDirection(ship.velocity);
@@ -206,6 +218,11 @@ public class ShipController : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        health -= 10;
+        if (health == 0)
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
         int breakage = Random.Range(0, 6);
         switch (breakage)
         {
@@ -228,5 +245,11 @@ public class ShipController : MonoBehaviour
                 collectDisable();
                 break;
         }
+    }
+
+    public void updateObjective()
+    {
+        GameObject collectable = GameObject.FindGameObjectWithTag("Collectable");
+        next.text = "Objective at X: " + collectable.transform.position.x + " Y: " + collectable.transform.position.z;
     }
 }

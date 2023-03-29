@@ -41,7 +41,20 @@
     <ImplicitlyExpandDesignTimeFacades>false</ImplicitlyExpandDesignTimeFacades>
   </PropertyGroup>
   <ItemGroup>
+     <Compile Include="Assets\Scripts\ShipController.cs" />
+     <Compile Include="Assets\Scripts\EyeControls\MoveTargetCircle.cs" />
+     <Compile Include="Assets\Scripts\EyeControls\EyeController.cs" />
+     <Compile Include="Assets\Scripts\CharacterMovement\MousePosition.cs" />
+     <Compile Include="Assets\Scripts\SkyboxSetter.cs" />
+     <Compile Include="Assets\Scripts\CameraSnap.cs" />
+     <Compile Include="Assets\Scripts\EyeControls\TargetScript.cs" />
+     <Compile Include="Assets\Scripts\CharacterMovement\YMouseRotation.cs" />
+     <Compile Include="Assets\Scripts\CollectItem.cs" />
      <Compile Include="Assets\Sci-Fi UI\Demo_Assets\scripts\GUI_Demo.cs" />
+     <Compile Include="Assets\Scripts\CharacterMovement\AstroRotation.cs" />
+     <Compile Include="Assets\Scripts\EyeControls\MoveController.cs" />
+     <Compile Include="Assets\Scripts\MinimapCamera.cs" />
+     <Compile Include="Assets\Scripts\CharacterMovement\Movement.cs" />
      <Folder Include="Assets" />
      <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
      <Folder Include="Assets\Characters\Materials" />
@@ -67,6 +80,7 @@
      <Folder Include="Assets\SciFiProps\Prefabs" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
      <Folder Include="Assets\TextMesh Pro\Resources" />
+     <Folder Include="Assets\Scripts\EyeControls" />
      <Folder Include="Assets\Landscape\Materials\Physics Material" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
      <Folder Include="Assets\Sci-Fi UI\_SciFi_GUISkin_\Skin_Assets\window" />
@@ -107,8 +121,10 @@
      <Folder Include="Assets\Sci-Fi UI\Demo_Assets\scripts" />
      <Folder Include="Assets\Scenes\MonsterMesh" />
      <Folder Include="Assets\SciFiProps" />
+     <Folder Include="Assets\Scripts" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Masking.shader" />
      <Folder Include="Assets\Asset Store Packages\SpaceSkies Free\Skybox_2" />
+     <Folder Include="Assets\Scripts\CharacterMovement" />
      <Folder Include="Assets\Landscape\Materials\Shader" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF Overlay.shader" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Mobile.shader" />
@@ -748,9 +764,6 @@
      <Reference Include="Unity.VSCode.Editor">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.VSCode.Editor.dll</HintPath>
      </Reference>
-     <Reference Include="Unity.ProBuilder.AddOns.Editor">
-     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.ProBuilder.AddOns.Editor.dll</HintPath>
-     </Reference>
      <Reference Include="Unity.TextMeshPro.Editor">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.TextMeshPro.Editor.dll</HintPath>
      </Reference>
@@ -777,6 +790,9 @@
      </Reference>
      <Reference Include="Unity.VisualScripting.SettingsProvider.Editor">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.VisualScripting.SettingsProvider.Editor.dll</HintPath>
+     </Reference>
+     <Reference Include="Unity.ProBuilder.AddOns.Editor">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.ProBuilder.AddOns.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.ProBuilder">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.ProBuilder.dll</HintPath>
@@ -825,10 +841,6 @@
      </Reference>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="3DSpaceShooter.csproj">
-      <Project>{f47f0fc3-9074-c157-b9ab-e7d7a85f7801}</Project>
-      <Name>3DSpaceShooter</Name>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
