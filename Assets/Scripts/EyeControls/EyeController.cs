@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 using System.Collections.Generic;
@@ -18,6 +19,7 @@ public class EyeController : MonoBehaviour
     public float followDistance = 5f;
 
     public bool foundTarget = false;
+    public bool forgot = true;
 
     private void Start(){
         eyeMonster = GetComponent<NavMeshAgent>();
@@ -35,6 +37,7 @@ public class EyeController : MonoBehaviour
                 // Check if enough time has passed
                 if (timer > timeThreshold)
                 {
+                    forgot = true;
                     // Move on to the next target
                     currTarget = getNextTarget();
                     eyeMonster.destination = targetObjects[currTarget].position;
@@ -44,7 +47,8 @@ public class EyeController : MonoBehaviour
 
             // Check the distance between the agent and the main target
             float distanceToMainTarget = Vector3.Distance(transform.position, mainTarget.position);
-            if (distanceToMainTarget < followDistance){
+            if (distanceToMainTarget < followDistance)
+            {
                 // Set the destination of the agent to the position of the main target
                 eyeMonster.destination = mainTarget.position;
                 foundTarget = true;
@@ -67,14 +71,14 @@ public class EyeController : MonoBehaviour
                     currTarget = getNextTarget();
                     eyeMonster.destination = targetObjects[currTarget].position;
                     timer = 0f;
-                    Debug.Log("switching targets");
+                    Debug.Log("switching targets: timer =" + timer);
                 }
             }else{
                 foundTarget = false;
                     currTarget = getNextTarget();
                     eyeMonster.destination = targetObjects[currTarget].position;
                     timer = 0f;
-                    Debug.Log("switching targets");
+                    Debug.Log("switching targets: distance =" + eyeMonster.remainingDistance);
             }
         }
     }
@@ -85,5 +89,13 @@ public class EyeController : MonoBehaviour
             currTarget = 0;
         }
         return currTarget;
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.tag.Equals("Player"))
+        {
+            foundTarget = false;
+        }
     }
 }
