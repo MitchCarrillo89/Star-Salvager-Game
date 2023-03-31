@@ -176,7 +176,7 @@ public class ShipController : MonoBehaviour
     {
         updateObjective();
         hull.text = "Hull Integrity: " + health + "%";
-        coords.text = "X: " + transform.position.x + " Y: " + transform.position.z;
+        coords.text = "Current Location \nX: " + transform.position.x + " \nY: " + transform.position.z;
         if (Fo && forward.interactable)
         {
             var locVel = transform.InverseTransformDirection(ship.velocity);
@@ -250,6 +250,6 @@ public class ShipController : MonoBehaviour
     public void updateObjective()
     {
         GameObject collectable = GameObject.FindGameObjectWithTag("Collectable");
-        next.text = "Objective at X: " + collectable.transform.position.x + " Y: " + collectable.transform.position.z;
+        next.text = "Objective Location \nX: " + collectable.transform.position.x + " \nY: " + collectable.transform.position.z;
     }
 }
