@@ -4,5 +4,11 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Main_Menu.unity
+    guid: 539d6745f390a0747aaa77b0eede207d
+  - enabled: 1
+    path: Assets/Scenes/TheCoriolisMap.unity
+    guid: 03a416a894b861d408fbac4249d9a32b
   m_configObjects: {}
