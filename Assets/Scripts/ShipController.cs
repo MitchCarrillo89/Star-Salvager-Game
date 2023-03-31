@@ -250,6 +250,9 @@ public class ShipController : MonoBehaviour
     public void updateObjective()
     {
         GameObject collectable = GameObject.FindGameObjectWithTag("Collectable");
+        MeshRenderer renderer = collectable.GetComponent<MeshRenderer>();
+        renderer.enabled = true;
+        collectable.transform.GetChild(0).GetComponent<MeshRenderer>().enabled = true;
         next.text = "Objective Location \nX: " + collectable.transform.position.x + " \nY: " + collectable.transform.position.z;
     }
 }

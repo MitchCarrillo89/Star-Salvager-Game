@@ -56,10 +56,14 @@
      <Compile Include="Assets\Scripts\MinimapCamera.cs" />
      <Compile Include="Assets\Scripts\CharacterMovement\Movement.cs" />
      <Folder Include="Assets" />
+     <Folder Include="Assets\Resources" />
+     <Folder Include="Assets\Scenes\TheCoriolisMap" />
      <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
+     <Folder Include="Assets\Future Pad Door - FREE\Assets" />
      <Folder Include="Assets\Characters\Materials" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader" />
      <Folder Include="Assets\TextMesh Pro\Sprites" />
+     <Folder Include="Assets\Future Pad Door - FREE\Demo" />
      <Folder Include="Assets\TextMesh Pro\Resources\Sprite Assets" />
      <Folder Include="Assets\Asset Store Packages\SpaceSkies Free\Skybox_1\Textures" />
      <Folder Include="Assets\Sci-Fi UI\_SciFi_GUISkin_\Skin_Assets\font" />
@@ -71,6 +75,7 @@
      <Folder Include="Assets\CGY_ATM" />
      <Folder Include="Assets\InsideCockpitImages" />
      <Folder Include="Assets\CGY_ATM\Textures" />
+     <Folder Include="Assets\MobileDependencyResolver" />
      <Folder Include="Assets\Sci-Fi UI\Demo_Assets\background\Materials" />
      <Folder Include="Assets\Sci-Fi UI\Demo_Assets\background" />
      <Folder Include="Assets\TextMesh Pro\Resources\Fonts &amp; Materials" />
@@ -80,11 +85,13 @@
      <Folder Include="Assets\SciFiProps\Prefabs" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
      <Folder Include="Assets\TextMesh Pro\Resources" />
+     <Folder Include="Assets\Future Pad Door - FREE\Assets\Meshes" />
      <Folder Include="Assets\Scripts\EyeControls" />
      <Folder Include="Assets\Landscape\Materials\Physics Material" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
      <Folder Include="Assets\Sci-Fi UI\_SciFi_GUISkin_\Skin_Assets\window" />
      <Folder Include="Assets\SciFiProps\Scenes" />
+     <None Include="Assets\Resources\BillingMode.json" />
      <Folder Include="Assets\TextMesh Pro" />
      <Folder Include="Assets\Sci-Fi UI\_SciFi_GUISkin_" />
      <Folder Include="Assets\Landscape" />
@@ -119,14 +126,18 @@
      <Folder Include="Assets\Asset Store Packages\SpaceSkies Free\Skybox_2\Textures\2K_Resolution" />
      <Folder Include="Assets\Sci-Fi UI\_SciFi_GUISkin_\Skin_Assets\bars" />
      <Folder Include="Assets\Sci-Fi UI\Demo_Assets\scripts" />
+     <Folder Include="Assets\Future Pad Door - FREE" />
      <Folder Include="Assets\Scenes\MonsterMesh" />
      <Folder Include="Assets\SciFiProps" />
      <Folder Include="Assets\Scripts" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Masking.shader" />
+     <Folder Include="Assets\Future Pad Door - FREE\Assets\Materials" />
      <Folder Include="Assets\Asset Store Packages\SpaceSkies Free\Skybox_2" />
      <Folder Include="Assets\Scripts\CharacterMovement" />
+     <Folder Include="Assets\Future Pad Door - FREE\Assets\Prefabs" />
      <Folder Include="Assets\Landscape\Materials\Shader" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF Overlay.shader" />
+     <Folder Include="Assets\Scenes\MazeGreyBox" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Mobile.shader" />
      <Folder Include="Assets\Sci-Fi UI\_SciFi_GUISkin_\Bonus_Assets\bars" />
      <Folder Include="Assets\Scenes" />
@@ -137,6 +148,7 @@
      <Folder Include="Assets\Sci-Fi UI\_SciFi_GUISkin_\Skin_Assets\joystick" />
      <None Include="Assets\TextMesh Pro\Sprites\EmojiOne.json" />
      <Folder Include="Assets\SciFiProps\Textures" />
+     <Folder Include="Assets\Future Pad Door - FREE\Assets\Textures" />
      <Folder Include="Assets\CGY_ATM\Prefabs" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_Sprite.shader" />
      <Folder Include="Assets\Sci-Fi UI\Demo_Assets" />
@@ -386,11 +398,23 @@
      <Reference Include="UnityEditor.UnityConnectModule">
      <HintPath>C:\Program Files\Unity\Hub\Editor\2021.3.21f1\Editor\Data\Managed\UnityEngine\UnityEditor.UnityConnectModule.dll</HintPath>
      </Reference>
+     <Reference Include="ReportGeneratorMerged">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\PackageCache\com.unity.testtools.codecoverage@1.2.2\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+     </Reference>
+     <Reference Include="Newtonsoft.Json">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\PackageCache\com.unity.nuget.newtonsoft-json@3.0.2\Runtime\Newtonsoft.Json.dll</HintPath>
+     </Reference>
+     <Reference Include="Unity.Analytics.StandardEvents">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\PackageCache\com.unity.analytics@3.6.12\AnalyticsStandardEvents\Unity.Analytics.StandardEvents.dll</HintPath>
+     </Reference>
+     <Reference Include="Unity.Analytics.Editor">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\PackageCache\com.unity.analytics@3.6.12\Unity.Analytics.Editor.dll</HintPath>
+     </Reference>
      <Reference Include="Unity.VisualScripting.Antlr3.Runtime">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\PackageCache\com.unity.visualscripting@1.8.0\Runtime\VisualScripting.Flow\Dependencies\NCalc\Unity.VisualScripting.Antlr3.Runtime.dll</HintPath>
      </Reference>
-     <Reference Include="ReportGeneratorMerged">
-     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\PackageCache\com.unity.testtools.codecoverage@1.2.2\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+     <Reference Include="Unity.Analytics.Tracker">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\PackageCache\com.unity.analytics@3.6.12\Unity.Analytics.Tracker.dll</HintPath>
      </Reference>
      <Reference Include="netstandard">
      <HintPath>C:\Program Files\Unity\Hub\Editor\2021.3.21f1\Editor\Data\NetStandard\ref\2.1.0\netstandard.dll</HintPath>
@@ -761,17 +785,23 @@
      <Reference Include="Unity.VisualScripting.Flow.Editor">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.VisualScripting.Flow.Editor.dll</HintPath>
      </Reference>
+     <Reference Include="Purchasing.Common">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Purchasing.Common.dll</HintPath>
+     </Reference>
      <Reference Include="Unity.VSCode.Editor">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.VSCode.Editor.dll</HintPath>
+     </Reference>
+     <Reference Include="UnityEngine.Purchasing">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\UnityEngine.Purchasing.dll</HintPath>
      </Reference>
      <Reference Include="Unity.TextMeshPro.Editor">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.TextMeshPro.Editor.dll</HintPath>
      </Reference>
-     <Reference Include="Unity.VisualStudio.Editor">
-     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.VisualStudio.Editor.dll</HintPath>
-     </Reference>
      <Reference Include="Unity.Performance.Profile-Analyzer.Editor">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.Performance.Profile-Analyzer.Editor.dll</HintPath>
+     </Reference>
+     <Reference Include="Unity.VisualStudio.Editor">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.VisualStudio.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.TestTools.CodeCoverage.Editor.OpenCover.Model">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.TestTools.CodeCoverage.Editor.OpenCover.Model.dll</HintPath>
@@ -785,20 +815,23 @@
      <Reference Include="Unity.TextMeshPro">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.TextMeshPro.dll</HintPath>
      </Reference>
+     <Reference Include="UnityEngine.Purchasing.SecurityStub">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\UnityEngine.Purchasing.SecurityStub.dll</HintPath>
+     </Reference>
      <Reference Include="Unity.VisualScripting.State.Editor">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.VisualScripting.State.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.SettingsProvider.Editor">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.VisualScripting.SettingsProvider.Editor.dll</HintPath>
      </Reference>
-     <Reference Include="Unity.ProBuilder.AddOns.Editor">
-     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.ProBuilder.AddOns.Editor.dll</HintPath>
-     </Reference>
      <Reference Include="Unity.ProBuilder">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.ProBuilder.dll</HintPath>
      </Reference>
      <Reference Include="Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection.dll</HintPath>
+     </Reference>
+     <Reference Include="Unity.Services.Analytics">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.Services.Analytics.dll</HintPath>
      </Reference>
      <Reference Include="Unity.ProBuilder.Editor">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.ProBuilder.Editor.dll</HintPath>
@@ -812,11 +845,14 @@
      <Reference Include="Unity.Rider.Editor">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.Rider.Editor.dll</HintPath>
      </Reference>
+     <Reference Include="Unity.Mediation">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.Mediation.dll</HintPath>
+     </Reference>
+     <Reference Include="Analytics">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Analytics.dll</HintPath>
+     </Reference>
      <Reference Include="Unity.VisualScripting.Flow">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.VisualScripting.Flow.dll</HintPath>
-     </Reference>
-     <Reference Include="UnityEngine.UI">
-     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\UnityEngine.UI.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.Core">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.VisualScripting.Core.dll</HintPath>
@@ -824,14 +860,47 @@
      <Reference Include="Unity.EditorCoroutines.Editor">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.EditorCoroutines.Editor.dll</HintPath>
      </Reference>
+     <Reference Include="Unity.ProBuilder.AddOns.Editor">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.ProBuilder.AddOns.Editor.dll</HintPath>
+     </Reference>
+     <Reference Include="UnityEngine.UI">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\UnityEngine.UI.dll</HintPath>
+     </Reference>
+     <Reference Include="Unity.Services.Core">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.Services.Core.dll</HintPath>
+     </Reference>
+     <Reference Include="Unity.Analytics.DataPrivacy">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.Analytics.DataPrivacy.dll</HintPath>
+     </Reference>
+     <Reference Include="Unity.Services.Core.Analytics">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.Services.Core.Analytics.dll</HintPath>
+     </Reference>
+     <Reference Include="UnityEngine.Purchasing.SecurityCore">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\UnityEngine.Purchasing.SecurityCore.dll</HintPath>
+     </Reference>
+     <Reference Include="UnityEngine.Purchasing.Codeless">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\UnityEngine.Purchasing.Codeless.dll</HintPath>
+     </Reference>
      <Reference Include="Unity.ProBuilder.AssetIdRemapUtility">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.ProBuilder.AssetIdRemapUtility.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.Shared.Editor">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.VisualScripting.Shared.Editor.dll</HintPath>
      </Reference>
+     <Reference Include="Unity.Services.Core.Environments">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.Services.Core.Environments.dll</HintPath>
+     </Reference>
+     <Reference Include="Unity.Services.Analytics.Editor">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.Services.Analytics.Editor.dll</HintPath>
+     </Reference>
      <Reference Include="Unity.Timeline.Editor">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.Timeline.Editor.dll</HintPath>
+     </Reference>
+     <Reference Include="UnityEngine.Purchasing.Stores">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\UnityEngine.Purchasing.Stores.dll</HintPath>
+     </Reference>
+     <Reference Include="UnityEditor.Purchasing">
+     <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\UnityEditor.Purchasing.dll</HintPath>
      </Reference>
      <Reference Include="Unity.TestTools.CodeCoverage.Editor">
      <HintPath>C:\Users\trebl\RiderProjects\StarSalvager\Library\ScriptAssemblies\Unity.TestTools.CodeCoverage.Editor.dll</HintPath>
