@@ -17,6 +17,7 @@ public class ShipController : MonoBehaviour
     private Boolean Le = false;
     private Boolean Ri = false;
     private Boolean Ba = false;
+    private Boolean open = false;
 
     public Button left;
     public Button right;
@@ -41,6 +42,7 @@ public class ShipController : MonoBehaviour
     public TextMeshPro hull;
     public TextMeshPro next;
     private int health = 100;
+    private float o2 = 100;
 
 
     public void Start()
@@ -60,6 +62,10 @@ public class ShipController : MonoBehaviour
             new Vector3(1.51f, 1.9f, -12.66f);
     }
 
+    public void toggleWindow()
+    {
+        open = !open;
+    }
     public void screenEnable()
     {
         screen.texture = onScreen;
@@ -175,8 +181,8 @@ public class ShipController : MonoBehaviour
     private void FixedUpdate()
     {
         updateObjective();
-        hull.text = "Hull Integrity: " + health + "%";
-        coords.text = "Current Location \nX: " + transform.position.x + " \nY: " + transform.position.z;
+        hull.text = "Hull: " + String.Format("{0:0.00}", health) + "%\n O2: " + String.Format("{0:0.00}", o2) + "%";
+        coords.text = "Current Location \nX: " + String.Format("{0:0.00}", transform.position.x) + " Y: " + String.Format("{0:0.00}", transform.position.z);
         if (Fo && forward.interactable)
         {
             var locVel = transform.InverseTransformDirection(ship.velocity);
@@ -202,6 +208,14 @@ public class ShipController : MonoBehaviour
             transform.Rotate(Vector3.up,1);
         }
 
+        if (open)
+        {
+            if (o2 < 0)
+            {
+                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            }
+            o2 -= Time.deltaTime*5;
+        }
         /*
         if (Input.GetKey(KeyCode.Space))
         {
@@ -253,6 +267,6 @@ public class ShipController : MonoBehaviour
         MeshRenderer renderer = collectable.GetComponent<MeshRenderer>();
         renderer.enabled = true;
         collectable.transform.GetChild(0).GetComponent<MeshRenderer>().enabled = true;
-        next.text = "Objective Location \nX: " + collectable.transform.position.x + " \nY: " + collectable.transform.position.z;
+        next.text = "Objective Location \nX: " +  String.Format("{0:0.00}",collectable.transform.position.x) + " Y: " +  String.Format("{0:0.00}",collectable.transform.position.z);
     }
 }
