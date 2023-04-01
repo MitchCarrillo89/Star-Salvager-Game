@@ -21,16 +21,22 @@ public class EyeController : MonoBehaviour
     public bool foundTarget = false;
     public bool forgot = true;
 
-    private void Start(){
+    private float blindTimer = 0f; // new variable to keep track of the blind time
+    private bool isBlind = false; // new variable to keep track of whether the agent is blind
+
+    private void Start()
+    {
         eyeMonster = GetComponent<NavMeshAgent>();
         eyeMonster.destination = targetObjects[getNextTarget()].position;
     }
 
-    private void Update(){
-        //Debug.Log("Distance to main target: " + Vector3.Distance(transform.position, mainTarget.position));
-        if (!foundTarget){
+    private void Update()
+    {
+        if (!foundTarget && !isBlind)
+        {
             // Check if the eyeMonster has reached its current target
-            if (eyeMonster.remainingDistance < distanceThreshold){
+            if (eyeMonster.remainingDistance < distanceThreshold)
+            {
                 // Increment the timer
                 timer += Time.deltaTime;
 
@@ -56,36 +62,40 @@ public class EyeController : MonoBehaviour
                 timer = 0f;
             }
         }
-        else{
+        else if (foundTarget && !isBlind)
+        {
             // Check if the agent has reached the main target
-            if (eyeMonster.remainingDistance < distanceThreshold){
-                timer += Time.deltaTime;
+            if (eyeMonster.remainingDistance < distanceThreshold)
+            {
+                // Start the blind timer
+                isBlind = true;
+                blindTimer = 0f;
+            }
+        }
+        else if (isBlind)
+        {
+            // Increment the blind timer
+            blindTimer += Time.deltaTime;
 
-                // Follow the main target for the specified time
-                if (timer < 5){
-                    eyeMonster.destination = mainTarget.position;
-                }
+            // Check if the blind time is up
+            if (blindTimer > 5f)
+            {
                 // Move on to the next target
-                else{
-                    foundTarget = false;
-                    currTarget = getNextTarget();
-                    eyeMonster.destination = targetObjects[currTarget].position;
-                    timer = 0f;
-                    Debug.Log("switching targets: timer =" + timer);
-                }
-            }else{
                 foundTarget = false;
-                    currTarget = getNextTarget();
-                    eyeMonster.destination = targetObjects[currTarget].position;
-                    timer = 0f;
-                    Debug.Log("switching targets: distance =" + eyeMonster.remainingDistance);
+                isBlind = false;
+                currTarget = getNextTarget();
+                eyeMonster.destination = targetObjects[currTarget].position;
+                timer = 0f;
+                //Debug.Log("switching targets: timer =" + timer);
             }
         }
     }
 
-    private int getNextTarget(){
+    private int getNextTarget()
+    {
         currTarget++;
-        if (currTarget >= targetObjects.Count){
+        if (currTarget >= targetObjects.Count)
+        {
             currTarget = 0;
         }
         return currTarget;
@@ -96,6 +106,11 @@ public class EyeController : MonoBehaviour
         if (collision.gameObject.tag.Equals("Player"))
         {
             foundTarget = false;
+            isBlind = true;
+            blindTimer = 0f;
+            currTarget = getNextTarget();
+            eyeMonster.destination = targetObjects[currTarget].position;
+            timer = 0f;
         }
     }
 }
