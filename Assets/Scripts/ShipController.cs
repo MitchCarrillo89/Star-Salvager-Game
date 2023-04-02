@@ -212,7 +212,7 @@ public class ShipController : MonoBehaviour
         {
             if (o2 < 0)
             {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+                SceneManager.LoadScene("Ending Menu");
             }
             o2 -= Time.deltaTime*5;
         }
@@ -235,7 +235,7 @@ public class ShipController : MonoBehaviour
         health -= 10;
         if (health == 0)
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            SceneManager.LoadScene("Ending Menu");
         }
         int breakage = Random.Range(0, 6);
         switch (breakage)

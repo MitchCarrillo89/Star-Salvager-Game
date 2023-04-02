@@ -6,17 +6,15 @@ using UnityEngine.SceneManagement;
 
 public class MenuController : MonoBehaviour
 {
-    public string _newGameLevel;
-    
+    public string newGameLevel;
 
     public void NewGameDialogYes()
     {
-        SceneManager.LoadScene(_newGameLevel);
+        SceneManager.LoadScene(newGameLevel);
     }
 
     public void ExitButton()
     {
         Application.Quit();
     }
-
 }
