@@ -43,8 +43,10 @@
   <ItemGroup>
      <Compile Include="Assets\MenuController.cs" />
      <Compile Include="Assets\Scripts\ShipController.cs" />
+     <Compile Include="Assets\Scripts\BooklScript.cs" />
      <Compile Include="Assets\Scripts\EyeControls\MoveTargetCircle.cs" />
      <Compile Include="Assets\Scripts\EyeControls\EyeController.cs" />
+     <Compile Include="Assets\Scripts\Collectable.cs" />
      <Compile Include="Assets\Scripts\CharacterMovement\MousePosition.cs" />
      <Compile Include="Assets\Scripts\Shutter.cs" />
      <Compile Include="Assets\Scripts\SkyboxSetter.cs" />
@@ -52,12 +54,12 @@
      <Compile Include="Assets\Scripts\EyeControls\TargetScript.cs" />
      <Compile Include="Assets\Scripts\CharacterMovement\YMouseRotation.cs" />
      <Compile Include="Assets\Scripts\CollectItem.cs" />
+     <Compile Include="Assets\Scripts\End.cs" />
      <Compile Include="Assets\Sci-Fi UI\Demo_Assets\scripts\GUI_Demo.cs" />
      <Compile Include="Assets\Scripts\CharacterMovement\AstroRotation.cs" />
      <Compile Include="Assets\Scripts\EyeControls\MoveController.cs" />
      <Compile Include="Assets\Scripts\MinimapCamera.cs" />
      <Compile Include="Assets\Scripts\CharacterMovement\Movement.cs" />
-     <Compile Include="Assets\Scripts\BooklScript.cs" />
      <Folder Include="Assets" />
      <Folder Include="Assets\Resources" />
      <Folder Include="Assets\Scenes\TheCoriolisMap" />

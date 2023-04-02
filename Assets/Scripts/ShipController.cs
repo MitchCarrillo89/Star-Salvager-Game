@@ -10,6 +10,8 @@ using UnityEngine.SceneManagement;
 
 public class ShipController : MonoBehaviour
 {
+    public RawImage wipe;
+    public AudioSource boom;
     public GameObject collector;
     // Start is called before the first frame update
 
@@ -43,10 +45,14 @@ public class ShipController : MonoBehaviour
     public TextMeshPro next;
     private int health = 100;
     private float o2 = 100;
+    public int found;
+    public int total;
+    public float time;
 
 
     public void Start()
     {
+        found = 0;
         updateObjective();
         hull.text = "Hull Integrity: " + health + "%";
         coords.text = "X: " + transform.position.x + " Y: " + transform.position.z;
@@ -181,7 +187,7 @@ public class ShipController : MonoBehaviour
     private void FixedUpdate()
     {
         updateObjective();
-        hull.text = "Hull: " + String.Format("{0:0.00}", health) + "%\n O2: " + String.Format("{0:0.00}", o2) + "%";
+        hull.text = "Hull: " + String.Format("{0:0.00}", health) + "%\nO2: " + String.Format("{0:0.00}", o2) + "%";
         coords.text = "Current Location \nX: " + String.Format("{0:0.00}", transform.position.x) + " Y: " + String.Format("{0:0.00}", transform.position.z);
         if (Fo && forward.interactable)
         {
@@ -212,10 +218,24 @@ public class ShipController : MonoBehaviour
         {
             if (o2 < 0)
             {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+                selfDestruct();
             }
             o2 -= Time.deltaTime*5;
         }
+
+        if (boom.enabled)
+        {
+            if (time > 0)
+            {
+                time -= Time.deltaTime;
+            }
+            else
+            {
+                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            }
+            
+        }
+        
         /*
         if (Input.GetKey(KeyCode.Space))
         {
@@ -235,7 +255,7 @@ public class ShipController : MonoBehaviour
         health -= 10;
         if (health == 0)
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            selfDestruct();
         }
         int breakage = Random.Range(0, 6);
         switch (breakage)
@@ -263,10 +283,28 @@ public class ShipController : MonoBehaviour
 
     public void updateObjective()
     {
-        GameObject collectable = GameObject.FindGameObjectWithTag("Collectable");
-        MeshRenderer renderer = collectable.GetComponent<MeshRenderer>();
-        renderer.enabled = true;
-        collectable.transform.GetChild(0).GetComponent<MeshRenderer>().enabled = true;
-        next.text = "Objective Location \nX: " +  String.Format("{0:0.00}",collectable.transform.position.x) + " Y: " +  String.Format("{0:0.00}",collectable.transform.position.z);
+        if (found < total)
+        {
+            GameObject collectable = GameObject.FindGameObjectWithTag("Collectable");
+            collectable.transform.GetChild(0).GetComponent<MeshRenderer>().enabled = true;
+            collectable.transform.GetChild(1).GetComponent<MeshRenderer>().enabled = true;
+            Collectable loc = collectable.GetComponent<Collectable>();
+            next.text = "Objectives: " + found + "/"  + total + "\nLocation: " + loc.location + "\nX: " +  String.Format("{0:0.00}",collectable.transform.position.x) + " Y: " +  String.Format("{0:0.00}",collectable.transform.position.z);
+        }
+        else
+        {
+            next.text = "All Objectives\nFound Return \nto Start for Evac";
+        }
+
+        
+
+
+    }
+
+    public void selfDestruct()
+    {
+        time = 4;
+        wipe.enabled = true;
+        boom.enabled = true;
     }
 }

@@ -28,9 +28,13 @@ public class CollectItem : MonoBehaviour
     // Start is called before the first frame update
     private void OnTriggerEnter(Collider other)
     {
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (other.gameObject.tag.Equals("Collectable"))
         {
             Destroy(other.gameObject);
+            ShipController ship = player.GetComponent<ShipController>();
+            ship.found++;
+
         }
     }
 }
