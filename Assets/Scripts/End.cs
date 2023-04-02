@@ -11,7 +11,7 @@ public class End : MonoBehaviour
     {
         if (other.gameObject.tag.Equals("Player") && other.gameObject.GetComponent<ShipController>().total == other.gameObject.GetComponent<ShipController>().found)
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            SceneManager.LoadScene("End Menu");
         }
     }
 }

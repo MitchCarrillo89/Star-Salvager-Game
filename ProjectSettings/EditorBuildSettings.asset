@@ -11,4 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TheCoriolisMap.unity
     guid: 03a416a894b861d408fbac4249d9a32b
+  - enabled: 1
+    path: Assets/Scenes/End Menu.unity
+    guid: 6bc0d20c13a9c8a4b95ca9a715476ce5
   m_configObjects: {}

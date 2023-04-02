@@ -31,7 +31,7 @@ public class CollectItem : MonoBehaviour
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (other.gameObject.tag.Equals("Collectable"))
         {
-            Destroy(other.gameObject);
+            Destroy(other.gameObject.transform.parent.gameObject);
             ShipController ship = player.GetComponent<ShipController>();
             ship.found++;
 

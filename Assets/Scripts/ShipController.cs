@@ -213,28 +213,26 @@ public class ShipController : MonoBehaviour
         {
             transform.Rotate(Vector3.up,1);
         }
-
-        if (open)
+        
+        if (open && o2 > 0)
         {
-            if (o2 < 0)
-            {
-                selfDestruct();
-            }
             o2 -= Time.deltaTime*5;
         }
-
-        if (boom.enabled)
+        if (time > 0 && boom.enabled)
         {
-            if (time > 0)
-            {
-                time -= Time.deltaTime;
-            }
-            else
-            {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-            }
-            
+            time -= Time.deltaTime;
         }
+        
+        if (open&& o2 <= 0)
+        {
+            open = false;
+            selfDestruct();
+        }
+        if (boom.enabled && time <= 0)
+        {
+            SceneManager.LoadScene("End Menu");
+        }
+            
         
         /*
         if (Input.GetKey(KeyCode.Space))
@@ -248,6 +246,11 @@ public class ShipController : MonoBehaviour
         */
 
 
+    }
+
+    private void choke()
+    {
+        
     }
 
     private void OnCollisionEnter(Collision collision)
