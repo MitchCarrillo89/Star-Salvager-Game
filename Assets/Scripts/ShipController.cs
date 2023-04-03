@@ -230,7 +230,20 @@ public class ShipController : MonoBehaviour
         }
         if (boom.enabled && time <= 0)
         {
-            SceneManager.LoadScene("End Menu");
+            if (o2 <= 0)
+            {
+                SceneManager.LoadScene("EndOx");
+            }
+
+            else if (health <= 0)
+            {
+                SceneManager.LoadScene("EndHull");
+            }
+            else
+            {
+                SceneManager.LoadScene("EndButt");
+            }
+            
         }
             
         
