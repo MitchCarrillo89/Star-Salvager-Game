@@ -23,6 +23,7 @@ public class EyeController : MonoBehaviour
 
     private float blindTimer = 0f; // new variable to keep track of the blind time
     private bool isBlind = false; // new variable to keep track of whether the agent is blind
+    public bool hiddenShip = false;
 
     private void Start()
     {
@@ -32,7 +33,7 @@ public class EyeController : MonoBehaviour
 
     private void Update()
     {
-        if (!foundTarget && !isBlind)
+        if (!foundTarget && !isBlind && !hiddenShip)
         {
             // Check if the eyeMonster has reached its current target
             if (eyeMonster.remainingDistance < distanceThreshold)
@@ -62,7 +63,7 @@ public class EyeController : MonoBehaviour
                 timer = 0f;
             }
         }
-        else if (foundTarget && !isBlind)
+        else if (foundTarget && !isBlind && !hiddenShip)
         {
             // Check if the agent has reached the main target
             if (eyeMonster.remainingDistance < distanceThreshold)

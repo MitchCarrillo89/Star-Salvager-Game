@@ -5,6 +5,9 @@ using UnityEngine;
 
 public class CameraSnap : MonoBehaviour
 {
+    private int rotationRemaining;
+
+
     // Start is called before the first frame update
     void Start()
     {
@@ -14,13 +17,23 @@ public class CameraSnap : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (rotationRemaining > 0)
+        {
+            rotationRemaining--;
+            transform.Rotate(Vector3.up,1);
+        }
+        if (rotationRemaining < 0)
+        {
+            rotationRemaining++;
+            transform.Rotate(Vector3.up,-1);
+        }
         if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))
         {
-            transform.Rotate(Vector3.up,60);
+            rotationRemaining += 60;
         }
         else if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A))
         {
-            transform.Rotate(Vector3.down,60);
+            rotationRemaining -= 60;
         }
     }
 

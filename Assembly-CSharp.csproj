@@ -113,6 +113,7 @@
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile SSD.shader" />
      <Folder Include="Assets\Asset Store Packages\SpaceSkies Free\Skybox_3\Textures\2K_Resolution" />
      <None Include="Assets\TextMesh Pro\Resources\LineBreaking Leading Characters.txt" />
+     <Folder Include="Assets\Scenes\Main Menu Images" />
      <Folder Include="Assets\Characters\Animation" />
      <None Include="Assets\TextMesh Pro\Shaders\TMPro_Properties.cginc" />
      <Folder Include="Assets\Sci-Fi UI\_SciFi_GUISkin_\Skin_Assets\buttons" />

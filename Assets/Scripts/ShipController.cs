@@ -34,6 +34,7 @@ public class ShipController : MonoBehaviour
     public Button collectBreaker;
 
     public Button mapBreaker;
+    public Button offButton;
 
     public Texture offScreen;
     public Texture onScreen;
@@ -41,20 +42,26 @@ public class ShipController : MonoBehaviour
 
     private Rigidbody ship;
     public TextMeshPro coords;
-    public TextMeshPro hull;
     public TextMeshPro next;
-    private int health = 100;
+
+    public Slider hp;
+    public Slider ox;
+    private float health = 100;
     private float o2 = 100;
     public int found;
     public int total;
     public float time;
+
+    public float resetTimer;
+    public Light lamp;
+    public Boolean dead;
+    public EyeController eye;
 
 
     public void Start()
     {
         found = 0;
         updateObjective();
-        hull.text = "Hull Integrity: " + health + "%";
         coords.text = "X: " + transform.position.x + " Y: " + transform.position.z;
         ship = gameObject.GetComponent<Rigidbody>();
     }
@@ -68,6 +75,37 @@ public class ShipController : MonoBehaviour
             new Vector3(1.51f, 1.9f, -12.66f);
     }
 
+    public void shutDown()
+    {
+        screen.texture = offScreen;
+        collecting.interactable = false;
+        forward.interactable = false;
+        back.interactable = false;
+        left.interactable = false;
+        right.interactable = false;
+        resetTimer = 10;
+        health -= 10;
+        lamp.intensity = 0;
+        dead = true;
+        eye.hiddenShip = true;
+        offButton.interactable = false;
+
+    }
+
+    public void powerOn()
+    {
+        screen.texture = onScreen;
+        collecting.interactable = true;
+        forward.interactable = true;
+        back.interactable = true;
+        left.interactable = true;
+        right.interactable = true;
+        lamp.intensity = 2;
+        dead = false;
+        eye.hiddenShip = false;
+        offButton.interactable = true;
+    }
+    
     public void toggleWindow()
     {
         open = !open;
@@ -186,9 +224,51 @@ public class ShipController : MonoBehaviour
     
     private void FixedUpdate()
     {
+        if (resetTimer > 0)
+        {
+            resetTimer-= Time.deltaTime;;
+        }
+        else if (dead)
+        {
+            powerOn();
+        }
         updateObjective();
-        hull.text = "Hull: " + String.Format("{0:0.00}", health) + "%\nO2: " + String.Format("{0:0.00}", o2) + "%";
-        coords.text = "Current Location \nX: " + String.Format("{0:0.00}", transform.position.x) + " Y: " + String.Format("{0:0.00}", transform.position.z);
+        ox.value = o2 / 100;
+
+        RawImage o = ox.fillRect.GetComponent<RawImage>();
+        if (o2 > 66)
+        {
+            o.color = Color.green;
+        }
+        else if (o2 > 33)
+        {
+            o.color = Color.yellow;
+        }
+        else
+        {
+            o.color = Color.red;
+            
+        }
+        
+        hp.value = health / 100;
+        
+        RawImage h = hp.fillRect.GetComponent<RawImage>();
+        if (health > 66)
+        {
+            h.color = Color.green;
+        }
+        else if (health > 33)
+        {
+            h.color = Color.yellow;
+        }
+        else
+        {
+            h.color = Color.red;
+            
+        }
+        
+
+        coords.text = "Current\nLocation \nX: " + String.Format("{0:0.00}", transform.position.x) + " \nY: " + String.Format("{0:0.00}", transform.position.z);
         if (Fo && forward.interactable)
         {
             var locVel = transform.InverseTransformDirection(ship.velocity);
@@ -305,7 +385,7 @@ public class ShipController : MonoBehaviour
             collectable.transform.GetChild(0).GetComponent<MeshRenderer>().enabled = true;
             collectable.transform.GetChild(1).GetComponent<MeshRenderer>().enabled = true;
             Collectable loc = collectable.GetComponent<Collectable>();
-            next.text = "Objectives: " + found + "/"  + total + "\nLocation: " + loc.location + "\nX: " +  String.Format("{0:0.00}",collectable.transform.position.x) + " Y: " +  String.Format("{0:0.00}",collectable.transform.position.z);
+            next.text = "Goal: " + found + "/"  + total + "\n" + loc.location + "\nX: " +  String.Format("{0:0.00}",collectable.transform.position.x) + " \nY: " +  String.Format("{0:0.00}",collectable.transform.position.z);
         }
         else
         {
