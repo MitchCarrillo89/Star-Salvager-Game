@@ -268,7 +268,7 @@ public class ShipController : MonoBehaviour
         }
         
 
-        coords.text = "Current\nLocation \nX: " + String.Format("{0:0.00}", transform.position.x) + " \nY: " + String.Format("{0:0.00}", transform.position.z);
+        coords.text = "My\nLocation \nX: " + String.Format("{0:0.00}", transform.position.x) + " \nY: " + String.Format("{0:0.00}", transform.position.z);
         if (Fo && forward.interactable)
         {
             var locVel = transform.InverseTransformDirection(ship.velocity);
