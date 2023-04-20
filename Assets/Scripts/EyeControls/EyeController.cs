@@ -25,10 +25,24 @@ public class EyeController : MonoBehaviour
     private bool isBlind = false; // new variable to keep track of whether the agent is blind
     public bool hiddenShip = false;
 
+    public ShakeScript shakeScript;//Shake script for when Monster sees target
+
     private void Start()
     {
+        //Initialize shakescript
+        shakeScript = GetComponent<ShakeScript>();
+        
+        // Select a random target object from the list
+        int randomTargetIndex = UnityEngine.Random.Range(0, targetObjects.Count);
+        Transform randomTarget = targetObjects[randomTargetIndex];
+
+        // Set the position of the monster to the position of the random target object
+        transform.position = randomTarget.position;
+
+        // Set the destination of the monster to the random target object
         eyeMonster = GetComponent<NavMeshAgent>();
-        eyeMonster.destination = targetObjects[getNextTarget()].position;
+        eyeMonster.destination = randomTarget.position;
+
     }
 
     private void Update()
@@ -59,8 +73,10 @@ public class EyeController : MonoBehaviour
                 // Set the destination of the agent to the position of the main target
                 eyeMonster.destination = mainTarget.position;
                 foundTarget = true;
+                shakeScript.shouldShake = true;
                 Debug.Log("found target");
                 timer = 0f;
+
             }
         }
         else if (foundTarget && !isBlind && !hiddenShip)
@@ -83,6 +99,7 @@ public class EyeController : MonoBehaviour
             {
                 // Move on to the next target
                 foundTarget = false;
+                shakeScript.shouldShake = false;
                 isBlind = false;
                 currTarget = getNextTarget();
                 eyeMonster.destination = targetObjects[currTarget].position;
@@ -107,6 +124,7 @@ public class EyeController : MonoBehaviour
         if (collision.gameObject.tag.Equals("Player"))
         {
             foundTarget = false;
+            shakeScript.shouldShake = false;
             isBlind = true;
             blindTimer = 0f;
             currTarget = getNextTarget();
