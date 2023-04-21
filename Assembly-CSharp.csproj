@@ -48,6 +48,7 @@
      <Compile Include="Assets\Scripts\EyeControls\EyeController.cs" />
      <Compile Include="Assets\Scripts\Collectable.cs" />
      <Compile Include="Assets\Scripts\CharacterMovement\MousePosition.cs" />
+     <Compile Include="Assets\LocationTracker.cs" />
      <Compile Include="Assets\Scripts\Shutter.cs" />
      <Compile Include="Assets\Scripts\SkyboxSetter.cs" />
      <Compile Include="Assets\Scripts\CameraSnap.cs" />
@@ -60,6 +61,7 @@
      <Compile Include="Assets\Scripts\EyeControls\MoveController.cs" />
      <Compile Include="Assets\Scripts\MinimapCamera.cs" />
      <Compile Include="Assets\Scripts\CharacterMovement\Movement.cs" />
+     <Compile Include="Assets\Scripts\EyeControls\ShakeScript.cs" />
      <Folder Include="Assets" />
      <Folder Include="Assets\Resources" />
      <Folder Include="Assets\Scenes\TheCoriolisMap" />

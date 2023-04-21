@@ -57,6 +57,8 @@ public class ShipController : MonoBehaviour
     public Boolean dead;
     public EyeController eye;
 
+    public String currLocation;
+
 
     public void Start()
     {
@@ -64,6 +66,7 @@ public class ShipController : MonoBehaviour
         updateObjective();
         coords.text = "X: " + transform.position.x + " Y: " + transform.position.z;
         ship = gameObject.GetComponent<Rigidbody>();
+        currLocation = "Docking";
     }
 
     public void collect()
@@ -268,7 +271,8 @@ public class ShipController : MonoBehaviour
         }
         
 
-        coords.text = "My\nLocation \nX: " + String.Format("{0:0.00}", transform.position.x) + " \nY: " + String.Format("{0:0.00}", transform.position.z);
+        updateLocation();
+        coords.text = "Location\n" + currLocation +" \nX: " + String.Format("{0:0.00}", transform.position.x) + " \nY: " + String.Format("{0:0.00}", transform.position.z);
         if (Fo && forward.interactable)
         {
             var locVel = transform.InverseTransformDirection(ship.velocity);
@@ -402,5 +406,58 @@ public class ShipController : MonoBehaviour
         time = 4;
         wipe.enabled = true;
         boom.enabled = true;
+    }
+
+    public void updateLocation()
+    {
+        if (transform.position.x > 110f)
+        {
+            currLocation = "Docking";
+        }
+        if (transform.position.x < 110f && transform.position.x > 55f && transform.position.z > 0f && transform.position.z < 50f)
+        {
+            currLocation = "Engineering";
+        }
+        if (transform.position.x < 80f && transform.position.x > 20f &&  transform.position.z > 50f)
+        {
+            currLocation = "Factory";
+        }
+        if (transform.position.x < 10f && transform.position.x > -85f &&  transform.position.z > 60f)
+        {
+            currLocation = "Cafeteria";
+        }
+        if (transform.position.x < -40f && transform.position.x > -110f &&  transform.position.z > 0f &&  transform.position.z < 65f)
+        {
+            currLocation = "Restroom A";
+        }
+        if (transform.position.x < 55f && transform.position.x > 0f &&  transform.position.z > -20f &&  transform.position.z < 20f)
+        {
+            currLocation = "Atrium";
+        }
+        
+        if (transform.position.x < 110f && transform.position.x > 55f && transform.position.z < 0f && transform.position.z > -50f)
+        {
+            currLocation = "Research";
+        }
+        
+        if (transform.position.x < 90f && transform.position.x > 20f && transform.position.z < -100f)
+        {
+            currLocation = "Barracks";
+        }
+        
+        if (transform.position.x < 80f && transform.position.x > -60f && transform.position.z < -60f && transform.position.z > -125f)
+        {
+            currLocation = "Library";
+        }
+        
+        if (transform.position.x < -60f && transform.position.x > -90f && transform.position.z < -55f && transform.position.z > -100f)
+        {
+            currLocation = "Medical";
+        }
+        
+        if (transform.position.x < -30f && transform.position.x > -125f && transform.position.z < -100f && transform.position.z > -150f)
+        {
+            currLocation = "Restroom B";
+        }
     }
 }
