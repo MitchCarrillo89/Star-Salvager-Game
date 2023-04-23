@@ -300,7 +300,15 @@ public class ShipController : MonoBehaviour
         
         if (open && o2 > 0)
         {
-            o2 -= Time.deltaTime*5;
+            o2 -= Time.deltaTime*10;
+        }
+        if (!open && o2 < 100)
+        {
+            o2 += Time.deltaTime*5;
+        }
+        if (o2 > 100)
+        {
+            o2 = 100;
         }
         if (time > 0 && boom.enabled)
         {
