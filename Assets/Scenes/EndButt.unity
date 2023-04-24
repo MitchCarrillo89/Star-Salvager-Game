@@ -1800,7 +1800,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7d9c3bd22ea9c94fb7df4de80c506aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _newGameLevel: TheCoriolisMap
+  _newGameLevel: TheAndromeda Map
 --- !u!4 &1272702194
 Transform:
   m_ObjectHideFlags: 0

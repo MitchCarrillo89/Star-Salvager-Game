@@ -62,6 +62,7 @@
      <Compile Include="Assets\Scripts\MinimapCamera.cs" />
      <Compile Include="Assets\Scripts\CharacterMovement\Movement.cs" />
      <Compile Include="Assets\Scripts\EyeControls\ShakeScript.cs" />
+     <Compile Include="Assets\Scripts\Location Marker.cs" />
      <Folder Include="Assets" />
      <Folder Include="Assets\Resources" />
      <Folder Include="Assets\Scenes\TheCoriolisMap" />

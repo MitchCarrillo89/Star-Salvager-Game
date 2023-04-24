@@ -46,8 +46,8 @@ public class ShipController : MonoBehaviour
 
     public Slider hp;
     public Slider ox;
-    private float health = 100;
-    private float o2 = 100;
+    public float health = 100;
+    public float o2 = 100;
     public int found;
     public int total;
     public float time;
@@ -270,8 +270,7 @@ public class ShipController : MonoBehaviour
             
         }
         
-
-        currLocation = updateLocation(transform.position.x,transform.position.z);
+        
         coords.text = "Location\n" + currLocation +" \nX: " + String.Format("{0:0.00}", transform.position.x) + " \nY: " + String.Format("{0:0.00}", transform.position.z);
         if (Fo && forward.interactable)
         {
@@ -302,7 +301,7 @@ public class ShipController : MonoBehaviour
         {
             o2 -= Time.deltaTime*10;
         }
-        if (!open && o2 < 100)
+        if (!boom && !open && o2 < 100)
         {
             o2 += Time.deltaTime*5;
         }
@@ -322,12 +321,12 @@ public class ShipController : MonoBehaviour
         }
         if (boom.enabled && time <= 0)
         {
-            if (o2 <= 0)
+            if (o2 <= 1)
             {
                 SceneManager.LoadScene("EndOx");
             }
 
-            else if (health <= 0)
+            else if (health <= 1)
             {
                 SceneManager.LoadScene("EndHull");
             }
@@ -396,7 +395,7 @@ public class ShipController : MonoBehaviour
             GameObject collectable = GameObject.FindGameObjectWithTag("Collectable");
             collectable.transform.GetChild(0).GetComponent<MeshRenderer>().enabled = true;
             collectable.transform.GetChild(1).GetComponent<MeshRenderer>().enabled = true;
-            String location = updateLocation(collectable.transform.position.x, collectable.transform.position.z);
+            String location = collectable.name;
             next.text = "Goal: " + found + "/"  + total + "\n" + location + "\nX: " +  String.Format("{0:0.00}",collectable.transform.position.x) + " \nY: " +  String.Format("{0:0.00}",collectable.transform.position.z);
         }
         else
