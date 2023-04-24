@@ -123,6 +123,7 @@
      <Folder Include="Assets\CGY_ATM\Materials" />
      <None Include="Assets\TextMesh Pro\Shaders\TMPro_Surface.cginc" />
      <Folder Include="Assets\SciFiProps\Models" />
+     <Folder Include="Assets\Scenes\TheAndromeda Map" />
      <Folder Include="Assets\TextMesh Pro\Shaders" />
      <Folder Include="Assets\TextMesh Pro\Resources\Style Sheets" />
      <Folder Include="Assets\TextMesh Pro\Fonts" />

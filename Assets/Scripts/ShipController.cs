@@ -271,7 +271,7 @@ public class ShipController : MonoBehaviour
         }
         
 
-        updateLocation();
+        currLocation = updateLocation(transform.position.x,transform.position.z);
         coords.text = "Location\n" + currLocation +" \nX: " + String.Format("{0:0.00}", transform.position.x) + " \nY: " + String.Format("{0:0.00}", transform.position.z);
         if (Fo && forward.interactable)
         {
@@ -396,8 +396,8 @@ public class ShipController : MonoBehaviour
             GameObject collectable = GameObject.FindGameObjectWithTag("Collectable");
             collectable.transform.GetChild(0).GetComponent<MeshRenderer>().enabled = true;
             collectable.transform.GetChild(1).GetComponent<MeshRenderer>().enabled = true;
-            Collectable loc = collectable.GetComponent<Collectable>();
-            next.text = "Goal: " + found + "/"  + total + "\n" + loc.location + "\nX: " +  String.Format("{0:0.00}",collectable.transform.position.x) + " \nY: " +  String.Format("{0:0.00}",collectable.transform.position.z);
+            String location = updateLocation(collectable.transform.position.x, collectable.transform.position.z);
+            next.text = "Goal: " + found + "/"  + total + "\n" + location + "\nX: " +  String.Format("{0:0.00}",collectable.transform.position.x) + " \nY: " +  String.Format("{0:0.00}",collectable.transform.position.z);
         }
         else
         {
@@ -416,56 +416,103 @@ public class ShipController : MonoBehaviour
         boom.enabled = true;
     }
 
-    public void updateLocation()
+    public String updateLocation(float x, float z)
     {
-        if (transform.position.x > 110f)
+        int place = 1;
+        String newLoc = "";
+        if (x > 110f)
         {
-            currLocation = "Docking";
+            place = 4;
         }
-        if (transform.position.x < 110f && transform.position.x > 55f && transform.position.z > 0f && transform.position.z < 50f)
+        if (x < 110f && x > 55f && z > 0f && z < 50f)
         {
-            currLocation = "Engineering";
+            place = 2;
         }
-        if (transform.position.x < 80f && transform.position.x > 20f &&  transform.position.z > 50f)
+        if (x < 80f && x > 20f &&  z > 50f)
         {
-            currLocation = "Factory";
+            place = 6;
         }
-        if (transform.position.x < 10f && transform.position.x > -85f &&  transform.position.z > 60f)
+        if (x < 10f && x > -85f &&  z > 60f)
         {
-            currLocation = "Cafeteria";
+            place = 8;
         }
-        if (transform.position.x < -40f && transform.position.x > -110f &&  transform.position.z > 0f &&  transform.position.z < 65f)
+        if (x < -40f && x > -110f &&  z > 0f &&  z < 65f)
         {
-            currLocation = "Restroom A";
+            place = 10;
         }
-        if (transform.position.x < 55f && transform.position.x > 0f &&  transform.position.z > -20f &&  transform.position.z < 20f)
+        if (x < 55f && x > 0f &&  z > -20f &&  z < 20f)
         {
-            currLocation = "Atrium";
-        }
-        
-        if (transform.position.x < 110f && transform.position.x > 55f && transform.position.z < 0f && transform.position.z > -50f)
-        {
-            currLocation = "Research";
+            place = 1;
         }
         
-        if (transform.position.x < 90f && transform.position.x > 20f && transform.position.z < -100f)
+        if (x < 110f && x > 55f && z < 0f && z > -50f)
         {
-            currLocation = "Barracks";
+            place = 3;
         }
         
-        if (transform.position.x < 80f && transform.position.x > -60f && transform.position.z < -60f && transform.position.z > -125f)
+        if (x < 90f && x > 20f && z < -100f)
         {
-            currLocation = "Library";
+            place = 7;
         }
         
-        if (transform.position.x < -60f && transform.position.x > -90f && transform.position.z < -55f && transform.position.z > -100f)
+        if (x < 80f && x > -60f && z < -60f && z > -125f)
         {
-            currLocation = "Medical";
+            place = 9;
         }
         
-        if (transform.position.x < -30f && transform.position.x > -125f && transform.position.z < -100f && transform.position.z > -150f)
+        if (x < -60f && x > -90f && z < -55f && z > -100f)
         {
-            currLocation = "Restroom B";
+            place = 11;
         }
+        
+        if (x < -30f && x > -125f && z < -100f && z > -150f)
+        {
+            place = 12;
+        }
+
+
+        switch (place)
+        {
+            case 1:
+                newLoc = "Atrium";
+                break;
+            case 2:
+                newLoc = "Engineering";
+                break;
+            case 3:
+                newLoc = "Research";
+                break;
+            case 4:
+                newLoc = "Docking";
+                break;
+            case 5:
+                newLoc = "Botany";
+                break;
+            case 6:
+                newLoc = "Factory";
+                break;
+            case 7:
+                newLoc = "Barracks";
+                break;
+            case 8:
+                newLoc = "Cafeteria";
+                break;
+            case 9:
+                newLoc = "Library";
+                break;
+            case 10:
+                newLoc = "Restroom A";
+                break;
+            case 11:
+                newLoc = "Medical";
+                break;
+            case 12:
+                newLoc = "Restroom B";
+                break;
+            default:
+                break;
+        }
+
+        return newLoc;
     }
 }

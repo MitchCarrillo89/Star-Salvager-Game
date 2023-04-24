@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.PlayerLoop;
 
@@ -13,12 +14,12 @@ public class CollectItem : MonoBehaviour
         ship = GameObject.FindGameObjectWithTag("Player").GetComponent<ShipController>();
     }
 
-    public int delay = 1;
+    public float delay = 20f;
     private void FixedUpdate()
     {
         if (delay > 0)
         {
-            delay--;
+            delay-=Time.deltaTime;
         }
         else
         {
