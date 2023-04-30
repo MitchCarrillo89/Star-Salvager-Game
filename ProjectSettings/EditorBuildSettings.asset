@@ -6,25 +6,25 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Main_Menu.unity
+    path: Assets/Scenes/MainMenu/Main_Menu.unity
     guid: 539d6745f390a0747aaa77b0eede207d
   - enabled: 0
     path: Assets/Scenes/TheCoriolisMap.unity
     guid: 03a416a894b861d408fbac4249d9a32b
   - enabled: 1
-    path: Assets/Scenes/End Menu.unity
+    path: Assets/Scenes/MainMenu/End Menu.unity
     guid: 6bc0d20c13a9c8a4b95ca9a715476ce5
   - enabled: 1
-    path: Assets/Scenes/EndButt.unity
+    path: Assets/Scenes/MainMenu/EndButt.unity
     guid: cdcc3b1e72931e54897bdf43f222573c
   - enabled: 1
-    path: Assets/Scenes/EndWin.unity
+    path: Assets/Scenes/MainMenu/EndWin.unity
     guid: cdcbafae1803eed408d8a0cbbd03045d
   - enabled: 1
-    path: Assets/Scenes/EndOx.unity
+    path: Assets/Scenes/MainMenu/EndOx.unity
     guid: ed73aee7a6d9afe49ab0384a88cafd50
   - enabled: 1
-    path: Assets/Scenes/EndHull.unity
+    path: Assets/Scenes/MainMenu/EndHull.unity
     guid: 8d4c06c53021ba6439db742dfc282bf3
   - enabled: 1
     path: Assets/Scenes/TheAndromeda Map.unity
