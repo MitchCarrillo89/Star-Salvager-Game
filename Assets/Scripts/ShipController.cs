@@ -53,11 +53,14 @@ public class ShipController : MonoBehaviour
     public float time;
 
     public float resetTimer;
+    public float iFrames;
     public Light lamp;
     public Boolean dead;
     public EyeController eye;
 
     public String currLocation;
+    
+    float speedMod;
 
 
     public void Start()
@@ -67,6 +70,7 @@ public class ShipController : MonoBehaviour
         coords.text = "X: " + transform.position.x + " Y: " + transform.position.z;
         ship = gameObject.GetComponent<Rigidbody>();
         currLocation = "Docking";
+        speedMod = 1;
     }
 
     public void collect()
@@ -224,6 +228,21 @@ public class ShipController : MonoBehaviour
         right.interactable = false;
         rightBreaker.interactable = true;
     }
+
+    public void fastSpeed()
+    {
+        speedMod = 2;
+    }
+
+    public void standardSpeed()
+    {
+        speedMod = 1;
+    }
+    
+    public void slowSpeed()
+    {
+        speedMod = 0.5f;
+    }
     
     private void FixedUpdate()
     {
@@ -235,6 +254,12 @@ public class ShipController : MonoBehaviour
         {
             powerOn();
         }
+
+        if (iFrames > 0)
+        {
+            iFrames -= Time.deltaTime;
+        }
+
         updateObjective();
         ox.value = o2 / 100;
 
@@ -269,13 +294,13 @@ public class ShipController : MonoBehaviour
             h.color = Color.red;
             
         }
-        
+
         
         coords.text = "Location\n" + currLocation +" \nX: " + String.Format("{0:0.00}", transform.position.x) + " \nY: " + String.Format("{0:0.00}", transform.position.z);
         if (Fo && forward.interactable)
         {
             var locVel = transform.InverseTransformDirection(ship.velocity);
-            locVel.z = -10;
+            locVel.z = -10*speedMod;
             ship.velocity = transform.TransformDirection(locVel);
         }
 
@@ -283,7 +308,7 @@ public class ShipController : MonoBehaviour
         {
             
             var locVel = transform.InverseTransformDirection(ship.velocity);
-            locVel.z = 10;
+            locVel.z = 10*speedMod;
             ship.velocity = transform.TransformDirection(locVel);
         }
 
@@ -301,7 +326,7 @@ public class ShipController : MonoBehaviour
         {
             o2 -= Time.deltaTime*10;
         }
-        if (!boom && !open && o2 < 100)
+        if (!boom.enabled && !open && o2 < 100)
         {
             o2 += Time.deltaTime*5;
         }
@@ -352,39 +377,38 @@ public class ShipController : MonoBehaviour
 
     }
 
-    private void choke()
-    {
-        
-    }
-
     private void OnCollisionEnter(Collision collision)
     {
-        health -= 10;
-        if (health == 0)
+        if (!dead && iFrames <= 0)
         {
-            selfDestruct();
-        }
-        int breakage = Random.Range(0, 6);
-        switch (breakage)
-        {
-            case 0:
-                backwardDisable();
-                break;
-            case 1:
-                forwardDisable();
-                break;
-            case 2:
-                leftDisable();
-                break;
-            case 3:
-                rightDisable();
-                break;
-            case 4:
-                screenDisable();
-                break;
-            default:
-                collectDisable();
-                break;
+            iFrames = 1;
+            health -= 10;
+            if (health == 0)
+            {
+                selfDestruct();
+            }
+            int breakage = Random.Range(0, 6);
+            switch (breakage)
+            {
+                case 0:
+                    backwardDisable();
+                    break;
+                case 1:
+                    forwardDisable();
+                    break;
+                case 2:
+                    leftDisable();
+                    break;
+                case 3:
+                    rightDisable();
+                    break;
+                case 4:
+                    screenDisable();
+                    break;
+                default:
+                    collectDisable();
+                    break;
+            }
         }
     }
 
