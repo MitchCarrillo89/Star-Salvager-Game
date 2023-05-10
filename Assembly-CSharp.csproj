@@ -56,14 +56,14 @@
     <Analyzer Include="C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\Extensions\Microsoft\Visual Studio Tools for Unity\Analyzers\Microsoft.Unity.Analyzers.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\MenuController.cs" />
+    <Compile Include="Assets\Scripts\MenuController.cs" />
     <Compile Include="Assets\Scripts\ShipController.cs" />
     <Compile Include="Assets\Scripts\BooklScript.cs" />
     <Compile Include="Assets\Scripts\EyeControls\MoveTargetCircle.cs" />
     <Compile Include="Assets\Scripts\EyeControls\EyeController.cs" />
     <Compile Include="Assets\Scripts\Collectable.cs" />
     <Compile Include="Assets\Scripts\CharacterMovement\MousePosition.cs" />
-    <Compile Include="Assets\LocationTracker.cs" />
+    <Compile Include="Assets\Scripts\LocationTracker.cs" />
     <Compile Include="Assets\Scripts\Shutter.cs" />
     <Compile Include="Assets\Scripts\SkyboxSetter.cs" />
     <Compile Include="Assets\Scripts\CameraSnap.cs" />
