@@ -47,7 +47,7 @@ public class EyeController : MonoBehaviour
 
     private void Update()
     {
-        if (!foundTarget && !isBlind && !hiddenShip)
+        if (  !isBlind && !hiddenShip)
         {
             // Check if the eyeMonster has reached its current target
             if (eyeMonster.remainingDistance < distanceThreshold)

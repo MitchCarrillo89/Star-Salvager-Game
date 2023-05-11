@@ -239,13 +239,9 @@ MonoBehaviour:
     rid: 2733280600913608705
   m_Size: {x: 54.61445, y: 11.558594, z: 54.652573}
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
-  m_Mesh: {fileID: 0}
   m_PivotLocation: 1
   m_PivotPosition: {x: 0, y: -0, z: 0}
   m_UnmodifiedMeshVersion: 6977
-  m_EditionBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
   m_ShapeBox:
     m_Center: {x: 27.307224, y: 5.7800293, z: 27.326279}
     m_Extent: {x: 27.307224, y: 5.779297, z: 27.326286}
@@ -254,7 +250,6 @@ MonoBehaviour:
     RefIds:
     - rid: 2733280600913608705
       type: {class: Cube, ns: UnityEngine.ProBuilder.Shapes, asm: Unity.ProBuilder}
-      data: {}
 --- !u!114 &99958717
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1245,7 +1240,6 @@ MonoBehaviour:
   - {x: -1, y: 0, z: 0, w: -1}
   - {x: -1, y: 0, z: 0, w: -1}
   m_Colors: []
-  <userCollisions>k__BackingField: 0
   m_UnwrapParameters:
     m_HardAngle: 88
     m_PackMargin: 20
@@ -1259,10 +1253,6 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
-  m_SelectedCacheDirty: 1
-  m_SelectedSharedVerticesCount: 0
-  m_SelectedCoincidentVertexCount: 0
-  m_SelectedCoincidentVertices: 
 --- !u!4 &99958718
 Transform:
   m_ObjectHideFlags: 0
@@ -3735,13 +3725,9 @@ MonoBehaviour:
     rid: 2733280600913608705
   m_Size: {x: 54.61445, y: 11.558594, z: 54.652573}
   m_Rotation: {x: 0, y: 0, z: 0, w: 1}
-  m_Mesh: {fileID: 0}
   m_PivotLocation: 1
   m_PivotPosition: {x: 0, y: -0, z: 0}
   m_UnmodifiedMeshVersion: 6977
-  m_EditionBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
   m_ShapeBox:
     m_Center: {x: 27.307224, y: 5.7800293, z: 27.326279}
     m_Extent: {x: 27.307224, y: 5.779297, z: 27.326286}
@@ -3750,7 +3736,6 @@ MonoBehaviour:
     RefIds:
     - rid: 2733280600913608705
       type: {class: Cube, ns: UnityEngine.ProBuilder.Shapes, asm: Unity.ProBuilder}
-      data: {}
 --- !u!114 &567282927
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4785,7 +4770,6 @@ MonoBehaviour:
   - {x: -0.99999976, y: 0.00072022795, z: 1.1203621e-13, w: -1}
   - {x: -1, y: 0.000022192415, z: 1.4272336e-16, w: -1}
   m_Colors: []
-  <userCollisions>k__BackingField: 0
   m_UnwrapParameters:
     m_HardAngle: 88
     m_PackMargin: 20
@@ -4799,10 +4783,6 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
-  m_SelectedCacheDirty: 1
-  m_SelectedSharedVerticesCount: 0
-  m_SelectedCoincidentVertexCount: 0
-  m_SelectedCoincidentVertices: 
 --- !u!4 &567282928
 Transform:
   m_ObjectHideFlags: 0
@@ -7960,7 +7940,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 1371257268}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 1
+  m_Radius: 4.76
   m_Speed: 25
   m_Acceleration: 8
   avoidancePriority: 50
