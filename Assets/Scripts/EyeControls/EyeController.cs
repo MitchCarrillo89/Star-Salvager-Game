@@ -87,6 +87,8 @@ public class EyeController : MonoBehaviour
                 // Start the blind timer
                 isBlind = true;
                 blindTimer = 0f;
+                //Move somewhere else, Monster is blind, go to a different target
+                eyeMonster.destination = targetObjects[currTarget].position;
             }
         }
         else if (isBlind)
