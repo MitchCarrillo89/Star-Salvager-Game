@@ -342,7 +342,7 @@ RectTransform:
   m_GameObject: {fileID: 181438126}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.5951474, y: 2.055562, z: 2.055562}
+  m_LocalScale: {x: 2.5951474, y: 4.0332184, z: 2.055562}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 657785273}
@@ -350,7 +350,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1081, y: 115}
+  m_AnchoredPosition: {x: -1212, y: 229}
   m_SizeDelta: {x: 164.85095, y: -11.118042}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &181438128
@@ -375,8 +375,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Help Isn't Coming
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5de32e3ff38fb34409974a3e4dababcf, type: 2}
+  m_sharedMaterial: {fileID: 8542030393168560807, guid: 5de32e3ff38fb34409974a3e4dababcf, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -651,7 +651,7 @@ RectTransform:
   m_GameObject: {fileID: 564623405}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.5951474, y: 2.055562, z: 2.055562}
+  m_LocalScale: {x: 2.5951474, y: 4.8435807, z: 2.055562}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 657785273}
@@ -659,8 +659,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -787, y: -251}
-  m_SizeDelta: {x: 164.85095, y: -11.118042}
+  m_AnchoredPosition: {x: -861, y: -222}
+  m_SizeDelta: {x: 186.8055, y: -11.118}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &564623407
 MonoBehaviour:
@@ -740,8 +740,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Exit Game
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5de32e3ff38fb34409974a3e4dababcf, type: 2}
+  m_sharedMaterial: {fileID: 8542030393168560807, guid: 5de32e3ff38fb34409974a3e4dababcf, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -801,7 +801,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0.14419584, z: 0, w: -2.678299}
+  m_margin: {x: -12.3395, y: 0.14419584, z: -17.593636, w: -2.678299}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -1844,7 +1844,7 @@ RectTransform:
   m_GameObject: {fileID: 1357974288}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.5951474, y: 2.055562, z: 2.055562}
+  m_LocalScale: {x: 2.5951474, y: 4.3425803, z: 2.055562}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 657785273}
@@ -1852,7 +1852,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1698, y: -259}
+  m_AnchoredPosition: {x: -1564, y: -228}
   m_SizeDelta: {x: 164.85095, y: -21.187988}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1357974290
@@ -1945,8 +1945,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Replay
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5de32e3ff38fb34409974a3e4dababcf, type: 2}
+  m_sharedMaterial: {fileID: 8542030393168560807, guid: 5de32e3ff38fb34409974a3e4dababcf, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

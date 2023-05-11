@@ -15775,8 +15775,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Right Repair
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5de32e3ff38fb34409974a3e4dababcf, type: 2}
+  m_sharedMaterial: {fileID: 8542030393168560807, guid: 5de32e3ff38fb34409974a3e4dababcf, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -17881,8 +17881,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Map Repair
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5de32e3ff38fb34409974a3e4dababcf, type: 2}
+  m_sharedMaterial: {fileID: 8542030393168560807, guid: 5de32e3ff38fb34409974a3e4dababcf, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -18089,8 +18089,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: '  Left Repair'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5de32e3ff38fb34409974a3e4dababcf, type: 2}
+  m_sharedMaterial: {fileID: 8542030393168560807, guid: 5de32e3ff38fb34409974a3e4dababcf, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -18698,14 +18698,14 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 135463650116042213}
-  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalRotation: {x: 0, y: -0.03751586, z: 0, w: 0.9992961}
   m_LocalPosition: {x: 0.0813116, y: 1.3000003, z: -1.201651}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 135463649522531010}
   m_RootOrder: 11
-  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -4.3, z: 0}
 --- !u!1 &135463650116042213
 GameObject:
   m_ObjectHideFlags: 0
@@ -19002,8 +19002,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Collector Repair
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5de32e3ff38fb34409974a3e4dababcf, type: 2}
+  m_sharedMaterial: {fileID: 8542030393168560807, guid: 5de32e3ff38fb34409974a3e4dababcf, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -19433,8 +19433,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: '  Forward Repair'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5de32e3ff38fb34409974a3e4dababcf, type: 2}
+  m_sharedMaterial: {fileID: 8542030393168560807, guid: 5de32e3ff38fb34409974a3e4dababcf, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -20240,8 +20240,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Back Repair
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5de32e3ff38fb34409974a3e4dababcf, type: 2}
+  m_sharedMaterial: {fileID: 8542030393168560807, guid: 5de32e3ff38fb34409974a3e4dababcf, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
