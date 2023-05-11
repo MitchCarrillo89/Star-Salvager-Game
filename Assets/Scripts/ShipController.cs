@@ -231,17 +231,17 @@ public class ShipController : MonoBehaviour
 
     public void fastSpeed()
     {
-        speedMod = 2;
+        speedMod = 4;
     }
 
     public void standardSpeed()
     {
-        speedMod = 1;
+        speedMod = 2;
     }
     
     public void slowSpeed()
     {
-        speedMod = 0.5f;
+        speedMod = 1f;
     }
     
     private void FixedUpdate()
@@ -379,14 +379,14 @@ public class ShipController : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        if (health <= 1)
+        {
+            selfDestruct();
+        }
         if (!dead && iFrames <= 0)
         {
             iFrames = 1;
             health -= 10;
-            if (health == 0)
-            {
-                selfDestruct();
-            }
             int breakage = Random.Range(0, 6);
             switch (breakage)
             {
