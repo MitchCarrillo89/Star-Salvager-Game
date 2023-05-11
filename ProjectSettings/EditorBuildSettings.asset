@@ -4,5 +4,11 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/TheAndromeda Map.unity
+    guid: f7da3e4554ae48349800a4c23c5fa03f
+  - enabled: 1
+    path: Assets/Scenes/MainMenu/Main_Menu.unity
+    guid: 539d6745f390a0747aaa77b0eede207d
   m_configObjects: {}
