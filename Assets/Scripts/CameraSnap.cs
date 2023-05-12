@@ -19,13 +19,13 @@ public class CameraSnap : MonoBehaviour
     {
         if (rotationRemaining > 0)
         {
-            rotationRemaining--;
-            transform.Rotate(Vector3.up,1);
+            rotationRemaining-=2;
+            transform.Rotate(Vector3.up,2);
         }
         if (rotationRemaining < 0)
         {
-            rotationRemaining++;
-            transform.Rotate(Vector3.up,-1);
+            rotationRemaining+=2;
+            transform.Rotate(Vector3.up,-2);
         }
         if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))
         {

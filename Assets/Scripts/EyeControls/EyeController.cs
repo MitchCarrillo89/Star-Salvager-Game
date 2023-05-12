@@ -17,6 +17,7 @@ public class EyeController : MonoBehaviour
 
     public Transform mainTarget;
     public float followDistance = 5f;
+    public float hearingDistance;
 
     public bool foundTarget = false;
     public bool forgot = true;
@@ -25,7 +26,16 @@ public class EyeController : MonoBehaviour
     private bool isBlind = false; // new variable to keep track of whether the agent is blind
     public bool hiddenShip = false;
 
-    public ShakeScript shakeScript;//Shake script for when Monster sees target
+    public ShakeScript shakeScript;
+
+    public GameObject doomSound;
+
+    public Boolean doom = false;
+    
+    public GameObject deathSound;
+
+    public Boolean death = false;
+    //Shake script for when Monster sees target
 
     private void Start()
     {
@@ -47,6 +57,33 @@ public class EyeController : MonoBehaviour
 
     private void Update()
     {
+        float distanceToMainTarget = Vector3.Distance(transform.position, mainTarget.position);
+        if (distanceToMainTarget < hearingDistance)
+        {
+            if (!doom)
+            {
+                doom = true;
+                doomSound.GetComponent<AudioSource>().Play();
+            }
+        }
+        else
+        {
+            doom = false;
+            doomSound.GetComponent<AudioSource>().Stop();
+        }
+        if (foundTarget)
+        {
+            if (!death)
+            {
+                death = true;
+                deathSound.GetComponent<AudioSource>().Play();
+            }
+        }
+        else
+        {
+            death = false;
+            deathSound.GetComponent<AudioSource>().Stop();
+        }
         if (  !isBlind && !hiddenShip)
         {
             // Check if the eyeMonster has reached its current target
@@ -67,7 +104,7 @@ public class EyeController : MonoBehaviour
             }
 
             // Check the distance between the agent and the main target
-            float distanceToMainTarget = Vector3.Distance(transform.position, mainTarget.position);
+            
             if (distanceToMainTarget < followDistance)
             {
                 // Set the destination of the agent to the position of the main target

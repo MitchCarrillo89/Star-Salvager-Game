@@ -62,6 +62,13 @@ public class ShipController : MonoBehaviour
     
     float speedMod;
 
+    public GameObject shutDownSound;
+    public GameObject turnOnSound;
+    public GameObject doorOpenSound;
+    public GameObject doorCloseSound;
+    public GameObject smashSound;
+    public GameObject engineSound;
+
 
     public void Start()
     {
@@ -96,6 +103,7 @@ public class ShipController : MonoBehaviour
         dead = true;
         eye.hiddenShip = true;
         offButton.interactable = false;
+        shutDownSound.GetComponent<AudioSource>().Play();
 
     }
 
@@ -111,11 +119,23 @@ public class ShipController : MonoBehaviour
         dead = false;
         eye.hiddenShip = false;
         offButton.interactable = true;
+        shutDownSound.GetComponent<AudioSource>().Stop();
+        turnOnSound.GetComponent<AudioSource>().Play();
     }
     
     public void toggleWindow()
     {
         open = !open;
+        if (open)
+        {
+            doorOpenSound.GetComponent<AudioSource>().Play();
+            doorCloseSound.GetComponent<AudioSource>().Play();
+        }
+        else
+        {
+            doorOpenSound.GetComponent<AudioSource>().Stop();
+            doorCloseSound.GetComponent<AudioSource>().Play();
+        }
     }
     public void screenEnable()
     {
@@ -144,12 +164,14 @@ public class ShipController : MonoBehaviour
     public void forwardOn()
     {
         Fo = true;
+        engineSound.GetComponent<AudioSource>().Play();
     }
     
     public void forwardOff()
     {
         Fo = false;
         ship.velocity = Vector3.zero;
+        engineSound.GetComponent<AudioSource>().Stop();
     }
 
     public void forwardEnable()
@@ -166,12 +188,14 @@ public class ShipController : MonoBehaviour
     public void backwardOn()
     {
         Ba = true;
+        engineSound.GetComponent<AudioSource>().Play();
     }
     
     public void backwardOff()
     {
         Ba = false;
         ship.velocity = Vector3.zero;
+        engineSound.GetComponent<AudioSource>().Stop();
     }
     
     public void backwardEnable()
@@ -385,6 +409,7 @@ public class ShipController : MonoBehaviour
         }
         if (!dead && iFrames <= 0)
         {
+            smashSound.GetComponent<AudioSource>().Play();
             iFrames = 1;
             health -= 10;
             int breakage = Random.Range(0, 6);
